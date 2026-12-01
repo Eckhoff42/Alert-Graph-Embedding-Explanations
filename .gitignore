@@ -1,0 +1,23 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Graph Matching Networks reference implementation: clone it here yourself
+# (git clone https://github.com/Lin-Yijie/Graph-Matching-Networks).
+Graph-Matching-Networks/
+
+# Alert data. The AIT Alert Data Set is ~3 GB and is not redistributed here.
+# https://zenodo.org/records/8263181
+dataset/
+
+# Build, training and experiment outputs; all reproducible from the CLI.
+reports/
+results/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

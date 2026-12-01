@@ -1,0 +1,351 @@
+{
+  "config": {
+    "group_vocab_max": 64,
+    "name_vocab_max": 128,
+    "oov_mode": "bucket",
+    "resource_vocab_max": 64
+  },
+  "feature_dim": 211,
+  "fitted_on": [
+    "dataset/fox.combined.json",
+    "dataset/harrison.combined.json",
+    "dataset/russellmitchell.combined.json",
+    "dataset/santos.combined.json",
+    "dataset/shaw.combined.json",
+    "dataset/wardbeck.combined.json",
+    "dataset/wheeler.combined.json",
+    "dataset/wilson.combined.json"
+  ],
+  "format": "alertgraph-node-schema",
+  "layout": [
+    {
+      "kind": "onehot",
+      "name": "ids_type",
+      "offset": 0,
+      "width": 9
+    },
+    {
+      "kind": "onehot",
+      "name": "name",
+      "offset": 9,
+      "width": 89
+    },
+    {
+      "kind": "multihot",
+      "name": "log_resource",
+      "offset": 98,
+      "width": 24
+    },
+    {
+      "kind": "multihot",
+      "name": "rule_group",
+      "offset": 122,
+      "width": 38
+    },
+    {
+      "kind": "onehot",
+      "name": "http_method",
+      "offset": 160,
+      "width": 10
+    },
+    {
+      "kind": "onehot",
+      "name": "http_status_class",
+      "offset": 170,
+      "width": 6
+    },
+    {
+      "kind": "onehot",
+      "name": "dest_port",
+      "offset": 176,
+      "width": 11
+    },
+    {
+      "kind": "scalar",
+      "name": "rule_level",
+      "offset": 187,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_firedtimes",
+      "offset": 188,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_frequency",
+      "offset": 189,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_bytes_toserver",
+      "offset": 190,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_bytes_toclient",
+      "offset": 191,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_pkts_toserver",
+      "offset": 192,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_pkts_toclient",
+      "offset": 193,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_http_length",
+      "offset": 194,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "alert_severity",
+      "offset": 195,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_rawlog_len",
+      "offset": 196,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_lines_count",
+      "offset": 197,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_affected_paths",
+      "offset": 198,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_missing_chars",
+      "offset": 199,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "n_mitre_tactics",
+      "offset": 200,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "has_previous_output",
+      "offset": 201,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_n_prop_values",
+      "offset": 202,
+      "width": 6
+    },
+    {
+      "kind": "scalar",
+      "name": "log_count",
+      "offset": 208,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_duration",
+      "offset": 209,
+      "width": 1
+    },
+    {
+      "kind": "scalar",
+      "name": "log_mean_gap",
+      "offset": 210,
+      "width": 1
+    }
+  ],
+  "n_alerts_fitted": 2651082,
+  "version": 1,
+  "vocabularies": {
+    "log_resource": {
+      "max_size": 64,
+      "name": "log_resource",
+      "oov_mode": "bucket",
+      "values": [
+        "/var/log/apache2/intranet-access.log",
+        "/var/log/suricata/fast.log",
+        "/var/log/suricata/eve.json",
+        "/var/log/syslog",
+        "/var/log/mail.info",
+        "/var/log/mail.log",
+        "/var/log/apache2/intranet-error.log",
+        "/var/log/dnsmasq.log",
+        "/var/log/auth.log",
+        "/var/log/audit/audit.log",
+        "/var/log/user.log",
+        "/var/log/exim4/mainlog",
+        "/var/log/apache2/other_vhosts_access.log",
+        "/var/log/apache2/cloud-access.log",
+        "/var/log/apache2/proxy-access-access.log",
+        "/var/log/apache2/proxy-error-error.log",
+        "/var/log/logstash/intranet-server/system.cpu.log",
+        "/var/log/messages",
+        "/var/log/openvpn.log",
+        "/var/log/horde/horde-access-access.log",
+        "/var/log/horde/horde-error-error.log",
+        "/var/log/apache2/mail-access.log",
+        "/var/log/apache2/cloud-error.log"
+      ]
+    },
+    "name": {
+      "max_size": 128,
+      "name": "name",
+      "oov_mode": "bucket",
+      "values": [
+        "Web server 400 error code.",
+        "IDS event.",
+        "Dovecot Authentication Success.",
+        "Multiple web server 400 error codes from same source ip.",
+        "SURICATA TLS invalid record/traffic",
+        "SURICATA TLS invalid handshake message",
+        "ET INFO Observed DNS Query to .biz TLD",
+        "AMiner: New request method in Apache Access log.",
+        "AMiner: New characters in Apache Access request.",
+        "ClamAV database update",
+        "Multiple IDS alerts for same id.",
+        "AMiner: New event type.",
+        "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+        "AMiner: New status code in Apache Access log.",
+        "Multiple IDS events from same source ip.",
+        "Apache: Attempt to access forbidden file or directory.",
+        "Suspicious URL access.",
+        "Multiple IDS alerts for same id (ignoring now this id).",
+        "AMiner: New ip address in DNS logs.",
+        "Dovecot Invalid User Login Attempt.",
+        "Common web attack.",
+        "PAM: User login failed.",
+        "First time this IDS alert is generated.",
+        "ET INFO Observed DNS Query to .cloud TLD",
+        "syslog: User authentication failure.",
+        "CMS (WordPress or Joomla) login attempt.",
+        "SURICATA HTTP unable to match response to request",
+        "AMiner: Unusual occurrence frequencies of DNS log events.",
+        "Apache: Attempt to access forbidden directory index.",
+        "AMiner: Unusual occurrence frequencies of DNS query IPs.",
+        "AMiner: New user_acct parameter combination in Audit logs.",
+        "AMiner: High entropy in DNS domain.",
+        "AMiner: New user_auth parameter combination in Audit logs.",
+        "Multiple IDS events from same source ip (ignoring now this srcip and id).",
+        "ET SCAN Possible Nmap User-Agent Observed",
+        "PAM: Login session opened.",
+        "AMiner: CPU value deviates from average in monitoring logs.",
+        "Auditd: SELinux permission check.",
+        "AMiner: New characters in DNS domain.",
+        "AMiner: Unusual occurrence frequencies of DNS query records.",
+        "PAM: Login session closed.",
+        "AMiner: Unusual occurrence frequencies of Apache Access request methods.",
+        "ET DNS Query for .to TLD",
+        "Web server 500 error code (Internal Error).",
+        "PAM: Multiple failed logins in a small period of time.",
+        "AMiner: New user_start parameter combination in Audit logs.",
+        "ET DNS Query for .cc TLD",
+        "AMiner: New service_start parameter combination in Audit logs.",
+        "AMiner: New service_stop parameter combination in Audit logs.",
+        "ET HUNTING Possible COVID-19 Domain in SSL Certificate M2",
+        "sshd: authentication success.",
+        "sshd: insecure connection attempt (scan).",
+        "AMiner: High entropy in Apache Access request.",
+        "AMiner: New cred_acq parameter combination in Audit logs.",
+        "AMiner: New cred_disp parameter combination in Audit logs.",
+        "AMiner: New user_end parameter combination in Audit logs.",
+        "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+        "Dovecot brute force attack (multiple auth failures).",
+        "ET HUNTING Suspicious Domain Request for Possible COVID-19 Domain M1",
+        "SURICATA HTTP gzip decompression failed",
+        "AMiner: New login parameter combination in Audit logs.",
+        "Successful sudo to ROOT executed.",
+        "ET HUNTING Suspicious TLS SNI Request for Possible COVID-19 Domain M1",
+        "ET INFO DNS Query for Suspicious .ga Domain",
+        "ET INFO Suspicious Domain (*.ga) in TLS SNI",
+        "SURICATA SMTP invalid reply",
+        "SURICATA SMTP no server welcome message",
+        "SURICATA TLS invalid SSLv2 header",
+        "AMiner: New user_cmd parameter combination in Audit logs.",
+        "AMiner: New cred_refr parameter combination in Audit logs.",
+        "First time user executed sudo.",
+        "ET INFO TLS Handshake Failure",
+        "SURICATA HTTP invalid response chunk len",
+        "ET INFO Session Traversal Utilities for NAT (STUN Binding Request)",
+        "SURICATA TLS invalid record type",
+        "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+        "User successfully changed UID.",
+        "AMiner: New user_login parameter combination in Audit logs.",
+        "ET DNS DNS Lookup for localhost.DOMAIN.TLD",
+        "ET DNS Query to a *.pw domain - Likely Hostile",
+        "SURICATA TLS certificate invalid der",
+        "CMS (WordPress or Joomla) brute force attempt.",
+        "SURICATA DNS Unsolicited response",
+        "AMiner: New characters in Apache Access referer.",
+        "ET DNS Query for .su TLD (Soviet Union) Often Malware Related",
+        "ET INFO Session Traversal Utilities for NAT (STUN Binding Response)",
+        "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection",
+        "AMiner: New syscall parameter combination in Audit logs."
+      ]
+    },
+    "rule_group": {
+      "max_size": 64,
+      "name": "rule_group",
+      "oov_mode": "bucket",
+      "values": [
+        "web",
+        "accesslog",
+        "attack",
+        "ids",
+        "suricata",
+        "dovecot",
+        "authentication_success",
+        "recon",
+        "web_scan",
+        "aminer",
+        "newmatchpathvaluedetector",
+        "charsetdetector",
+        "clamd",
+        "freshclam",
+        "virus",
+        "newmatchpathdetector",
+        "access_denied",
+        "apache",
+        "appsec",
+        "authentication_failed",
+        "syslog",
+        "invalid_login",
+        "pam",
+        "eventcountclusterdetector",
+        "newmatchpathvaluecombodetector",
+        "fts",
+        "access_control",
+        "entropydetector",
+        "matchvalueaveragechangedetector",
+        "audit",
+        "audit_selinux",
+        "sshd",
+        "authentication_failures",
+        "system_error",
+        "eventfrequencydetector",
+        "sudo",
+        "su"
+      ]
+    }
+  }
+}
